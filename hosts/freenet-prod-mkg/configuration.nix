@@ -39,12 +39,18 @@
     enable = true;
     signingKeyFile = "/var/lib/clover-search-secrets/publisher.key";
     environmentFile = "/var/lib/clover-search-secrets/env";
+    # Headless Chromium renders of every website (clover-search DESIGN.md §13).
+    render.enable = true;
   };
   systemd.services.clover-search-crawl = {
     after = [ "freenet-node.service" ];
     wants = [ "freenet-node.service" ];
   };
   systemd.services.clover-search-seed = {
+    after = [ "freenet-node.service" ];
+    wants = [ "freenet-node.service" ];
+  };
+  systemd.services.clover-search-render = {
     after = [ "freenet-node.service" ];
     wants = [ "freenet-node.service" ];
   };
