@@ -45,6 +45,11 @@ in
       HOME = stateDir;
       FREENET_SUPERVISED = "1";
       FREENET_SYSTEMD_FAST_CRASH = "1";
+      # Contract state budget (default: RAM/8, 256 MB here). 10 GiB stays a few
+      # GiB below the disk budget (50% of what Freenet can use, ~14 GiB): this
+      # container's root is a dataset on atlas' shared ZFS pool, so the disk
+      # percentage is left at its default rather than raised.
+      MAX_HOSTING_STORAGE = toString (10 * 1024 * 1024 * 1024);
     };
     # Crash-loop limiter of the generated unit (#4551): lives in [Unit].
     startLimitBurst = 5;
