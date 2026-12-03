@@ -14,6 +14,9 @@ let
   bin = "${stateDir}/bin/freenet";
   release = "https://github.com/freenet/freenet-core/releases/latest/download";
   asset = "freenet-x86_64-unknown-linux-musl.tar.gz";
+  # Gateway: public IPv4 of this container (see configuration.nix).
+  publicAddress = "65.21.82.174";
+  port = 31337;
 
   seed = pkgs.writeShellScript "freenet-seed" ''
     set -euo pipefail
@@ -57,7 +60,7 @@ in
         (lib.removeSuffix "\n" (builtins.readFile ./orphan-preflight.cmd))
         "${seed}"
       ];
-      ExecStart = "${bin} network";
+      ExecStart = "${bin} network --is-gateway --network-port ${toString port} --public-network-address ${publicAddress} --public-network-port ${toString port}";
       ExecStopPost = "-/bin/sh -c 'case \"$$SERVICE_RESULT $$EXIT_CODE\" in \"success killed\") exit 0 ;; esac; case \"$$EXIT_STATUS\" in 0|43) ;; *) FREENET_POST_STOP_EXIT_CODE=\"$$EXIT_STATUS\" ${bin} update --quiet ;; esac'";
       TimeoutStartSec = 120;
       Restart = "always";
@@ -76,6 +79,8 @@ in
       OOMPolicy = "continue";
     };
   };
+
+  networking.firewall.allowedUDPPorts = [ port ];
 
   # The node keeps its auto-update rollback state under HOME, which must be
   # writable (freenet-core docs/nix.md).

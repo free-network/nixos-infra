@@ -24,6 +24,11 @@
         IPv6AcceptRA = true;
       };
       linkConfig.RequiredForOnline = "routable";
+      # Public IPv4 from atlas' routed 65.21.82.168/29 (plan-ai nixos-infra
+      # docs/subnets.md); the route beats the DHCP default (metric 1024) so
+      # outgoing IPv4 leaves from it instead of atlas' NAT.
+      address = [ "65.21.82.174/32" ];
+      routes = [ { Gateway = "10.0.0.1"; PreferredSource = "65.21.82.174"; Metric = 512; } ];
     };
   };
 
