@@ -56,5 +56,21 @@
   };
   systemd.tmpfiles.rules = [ "d /var/lib/clover-search-secrets 0700 root root -" ];
 
+  # Remotely managed Cloudflare tunnel (ingress configured in the dashboard).
+  # The NixOS cloudflared module only supports credentials-file tunnels, so a
+  # plain unit; the token is a root-only file on the host, not in the store.
+  systemd.services.cloudflared-tunnel = {
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.cloudflared}/bin/cloudflared tunnel --no-autoupdate run --token-file %d/token";
+      Restart = "always";
+      RestartSec = 5;
+      DynamicUser = true;
+      LoadCredential = "token:/etc/cloudflared/token";
+    };
+  };
+
   system.stateVersion = "27.05";
 }
