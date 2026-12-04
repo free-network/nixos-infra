@@ -29,11 +29,11 @@
         "rust-overlay": "rust-overlay_4"
       },
       "locked": {
-        "lastModified": 1796342520,
-        "narHash": "sha256-OxBEiRyDmECfPjcfwhLkJlIx/YzzA4N8Hu/rqlFc/7s=",
+        "lastModified": 1796342925,
+        "narHash": "sha256-Zkkdt6sq0Yl1FebtfCG5TueRf/p8tRveqB0Nks3pPzo=",
         "owner": "free-network",
         "repo": "fedlink",
-        "rev": "b5e84538fd12a16cc32a55b60fdaa1408065e4af",
+        "rev": "e8568ef49bbbe4a2e7544819b9f89cf46083e5a2",
         "type": "github"
       },
       "original": {
