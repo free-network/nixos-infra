@@ -4,7 +4,7 @@ NixOS configurations of free-network hosts.
 
 | Host | What |
 |---|---|
-| `freenet-prod-mkg` | incus container: Freenet node (seeded from the latest release), [clover-search](https://github.com/free-network/clover-search) crawl/publish/seed, and the [fedlink](https://github.com/free-network/fedlink) bridge for `freenet-fedlink.com` |
+| `freenet-prod-mkg` | incus container: Freenet node (seeded from the latest release), [clover-search](https://github.com/free-network/clover-search) crawl/publish/seed, the [fedlink](https://github.com/free-network/fedlink) bridge for `freenet-fedlink.com`, and [bumblebee](https://github.com/free-network/bumblebee) (GitHub ↔ Hive mirrors) for `bumblebee-mirror.dev` |
 
 Secrets are never in this repo or the Nix store; hosts read them from root-only files
 (e.g. `/var/lib/clover-search-secrets/`).

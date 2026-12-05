@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "bumblebee": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796470122,
+        "narHash": "sha256-brUbR3JCoYM3JF1P6AYFayt7rXwIegHEvnrsKosRueg=",
+        "owner": "free-network",
+        "repo": "bumblebee",
+        "rev": "3743af8464f68daa324228af42e8c7557bef1787",
+        "type": "github"
+      },
+      "original": {
+        "owner": "free-network",
+        "repo": "bumblebee",
+        "type": "github"
+      }
+    },
     "clover-search": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -216,6 +236,7 @@
     },
     "root": {
       "inputs": {
+        "bumblebee": "bumblebee",
         "clover-search": "clover-search",
         "fedlink": "fedlink",
         "maplesyrup": "maplesyrup",
