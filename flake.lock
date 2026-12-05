@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796470122,
-        "narHash": "sha256-brUbR3JCoYM3JF1P6AYFayt7rXwIegHEvnrsKosRueg=",
+        "lastModified": 1796470954,
+        "narHash": "sha256-m+lBsRQbUpBRSZJoDOsuc7xNWAseeB/CzPyh8vQPj7Y=",
         "owner": "free-network",
         "repo": "bumblebee",
-        "rev": "3743af8464f68daa324228af42e8c7557bef1787",
+        "rev": "a16fc55c3cb6ddde1e7341e2afb8661ca9f191aa",
         "type": "github"
       },
       "original": {
