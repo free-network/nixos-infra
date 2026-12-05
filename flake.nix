@@ -17,6 +17,7 @@
         fedlink.nixosModules.default
         ./hosts/freenet-prod-mkg/configuration.nix
         ./hosts/freenet-prod-mkg/fedlink.nix
+        ./hosts/freenet-prod-mkg/maplesyrup.nix
       ];
     };
   };
