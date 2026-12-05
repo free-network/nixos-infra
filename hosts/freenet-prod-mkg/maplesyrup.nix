@@ -3,8 +3,21 @@
 # The Cloudflare tunnel (ingress in the dashboard) serves
 #   maplesyrup.space         -> http://localhost:80   (nginx: site + .well-known/matrix)
 #   backend.maplesyrup.space -> http://localhost:6167 (Continuwuity)
-# Both listen on loopback only; no firewall ports are opened for them.
-{ ... }:
+#   web.maplesyrup.space     -> http://localhost:80   (nginx: FluffyChat web)
+# All listen on loopback only; no firewall ports are opened for them.
+{ pkgs, ... }:
+
+let
+  loopback80 = [
+    { addr = "127.0.0.1"; port = 80; }
+    { addr = "[::1]"; port = 80; }
+  ];
+  fluffychatConfig = pkgs.writeText "fluffychat-config.json" (builtins.toJSON {
+    defaultHomeserver = "maplesyrup.space";
+    # The site's amber (#c8741a) as the Material seed colour.
+    colorSchemeSeedInt = 4291327002;
+  });
+in
 
 {
   services.matrix-continuwuity = {
@@ -27,15 +40,17 @@
     recommendedGzipSettings = true;
     virtualHosts."maplesyrup.space" = {
       default = true;
-      listen = [
-        { addr = "127.0.0.1"; port = 80; }
-        { addr = "[::1]"; port = 80; }
-      ];
+      listen = loopback80;
       root = ./maplesyrup-site;
       locations."/.well-known/matrix/".extraConfig = ''
         default_type application/json;
         add_header Access-Control-Allow-Origin "*";
       '';
+    };
+    virtualHosts."web.maplesyrup.space" = {
+      listen = loopback80;
+      root = pkgs.fluffychat-web;
+      locations."= /config.json".alias = fluffychatConfig;
     };
   };
 }
