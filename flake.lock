@@ -146,6 +146,26 @@
         "type": "github"
       }
     },
+    "maplesyrup": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796448054,
+        "narHash": "sha256-8tUOKV6amMo8UC1RjSvEiDl9TVeNCOzleCRyszI7u9o=",
+        "owner": "free-network",
+        "repo": "maplesyrup",
+        "rev": "39e8e2d3e0541e3da2d0220166986dd70492c4cd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "free-network",
+        "repo": "maplesyrup",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795911899,
@@ -198,6 +218,7 @@
       "inputs": {
         "clover-search": "clover-search",
         "fedlink": "fedlink",
+        "maplesyrup": "maplesyrup",
         "nixpkgs": "nixpkgs_3"
       }
     },
