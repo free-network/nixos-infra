@@ -153,11 +153,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796450196,
-        "narHash": "sha256-M2f6yeoxwn083Ec0oeD9Zl1oBSREVWzVdZ68DX0YrMo=",
+        "lastModified": 1796453578,
+        "narHash": "sha256-YNwiDJqNrD/iVJ8WO7TCGjg/xhMRXIMdWxXMYHITkQA=",
         "owner": "free-network",
         "repo": "maplesyrup",
-        "rev": "dbd05ad14d9113dcc6096cb8e0081722db3dc100",
+        "rev": "b919aa913d91fdbf0a01eea4338f89fd7f1d58fd",
         "type": "github"
       },
       "original": {

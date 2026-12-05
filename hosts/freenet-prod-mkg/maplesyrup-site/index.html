@@ -207,7 +207,7 @@
   <section id="commands">
     <div class="wrap">
       <h2>Commands</h2>
-      <p class="sub">Send commands as plain messages in your DM with the bot. In a bridged room, start them with <code>!ms</code>.</p>
+      <p class="sub">Send commands as plain messages in your DM with the bot. In a bridged or group room, start them with <code>!ms</code>; there, <code>link</code>, <code>create</code>, <code>invite</code> and <code>unlink</code> need a room admin (power level 100). A River room can only be bridged with an invitation from its owner or one of their deputies, and only once.</p>
       <div class="tablebox">
         <table>
           <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -215,11 +215,33 @@
             <tr><td><code>link &lt;invitation&gt; [--here]</code></td><td>Join a River room and bridge it into a new Matrix room, or into the current room with <code>--here</code>.</td></tr>
             <tr><td><code>create [name] [--here] [--private]</code></td><td>Create a new River room owned by the bridge and bridge it. <code>--private</code> encrypts it, and its Matrix room is end-to-end encrypted too.</td></tr>
             <tr><td><code>invite</code></td><td>In a bridged room, create a River invitation for someone on Freenet.</td></tr>
-            <tr><td><code>unlink [--ban]</code></td><td>Stop bridging the room. <code>--ban</code> also permanently bans the Matrix users' River accounts in the River room. Only the room's creator or an admin can do this.</td></tr>
+            <tr><td><code>unlink [--ban]</code></td><td>Stop bridging the room. <code>--ban</code> also permanently bans the Matrix users' River accounts in the River room. In a group room only its admins can do this.</td></tr>
             <tr><td><code>list</code></td><td>Show the rooms you have bridged.</td></tr>
             <tr><td><code>status</code></td><td>Show the bridge's connection to Freenet.</td></tr>
             <tr><td><code>nick &lt;name&gt;</code></td><td>Set your River nickname in this bridged room.</td></tr>
             <tr><td><code>help</code></td><td>List every command and its options.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="river">
+    <div class="wrap">
+      <h2>From River</h2>
+      <p class="sub">Owners and deputies of a River room can drive the bridge from inside River. Commands always start with <code>!ms</code>, and the bridge answers in the room.</p>
+      <ol class="steps">
+        <li><strong>Bridge a room</strong><span>In any room the bridge is in, send the <code>maplesyrup bridge</code> member a DM with an invitation to your room. The bridge joins it, creates a public Matrix room <code>#river_&lt;name&gt;:maplesyrup.space</code> and replies with the link. Private River rooms get an invite-only, end-to-end encrypted Matrix room instead.</span></li>
+        <li><strong>Manage it</strong><span>Inside the bridged River room, use the commands below.</span></li>
+      </ol>
+      <div class="tablebox" style="margin-top:14px">
+        <table>
+          <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>!ms status</code></td><td>Show the link to the Matrix room.</td></tr>
+            <tr><td><code>!ms invite @name:server</code></td><td>Invite a Matrix user into the Matrix room.</td></tr>
+            <tr><td><code>!ms unlink [--ban]</code></td><td>Stop bridging the room.</td></tr>
+            <tr><td><code>!ms bridge</code></td><td>Bridge the room again after an unlink, into a new public Matrix room.</td></tr>
           </tbody>
         </table>
       </div>
