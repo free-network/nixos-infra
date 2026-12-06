@@ -46,6 +46,18 @@
     environmentFile = "/var/lib/clover-search-secrets/env";
     # Headless Chromium renders of every website (clover-search DESIGN.md §13).
     render.enable = true;
+    # Sentry project free-network/clover-search-server (a DSN is public).
+    sentryDsn = "https://77107e3236171afef8fd6e5e423388c8@o4512554033414144.ingest.de.sentry.io/4512554073325648";
+  };
+  # Error reports from Freenet web apps (sentry-relay): source → Sentry project.
+  services.sentry-relay = {
+    enable = true;
+    keyFile = "/var/lib/sentry-relay-secrets/relay.key";
+    sources.clover-search = "https://8b22fa44e6272d8c058ed84d8fd0ded3@o4512554033414144.ingest.de.sentry.io/4512554073456720";
+  };
+  systemd.services.sentry-relay = {
+    after = [ "freenet-node.service" ];
+    wants = [ "freenet-node.service" ];
   };
   systemd.services.clover-search-crawl = {
     after = [ "freenet-node.service" ];
@@ -59,7 +71,10 @@
     after = [ "freenet-node.service" ];
     wants = [ "freenet-node.service" ];
   };
-  systemd.tmpfiles.rules = [ "d /var/lib/clover-search-secrets 0700 root root -" ];
+  systemd.tmpfiles.rules = [
+    "d /var/lib/clover-search-secrets 0700 root root -"
+    "d /var/lib/sentry-relay-secrets 0700 root root -"
+  ];
 
   # Remotely managed Cloudflare tunnel (ingress configured in the dashboard).
   # The NixOS cloudflared module only supports credentials-file tunnels, so a

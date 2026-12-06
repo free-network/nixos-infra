@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     clover-search.url = "github:free-network/clover-search";
+    sentry-relay = {
+      url = "github:free-network/sentry-relay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     fedlink.url = "github:free-network/fedlink";
     maplesyrup = {
       url = "github:free-network/maplesyrup";
@@ -15,13 +19,14 @@
     };
   };
 
-  outputs = { nixpkgs, clover-search, fedlink, maplesyrup, bumblebee, ... }: {
+  outputs = { nixpkgs, clover-search, sentry-relay, fedlink, maplesyrup, bumblebee, ... }: {
     # incus atlas: Freenet node + clover-search crawler/publisher + fedlink bridge + maplesyrup (Matrix) + bumblebee
     nixosConfigurations.freenet-prod-mkg = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit fedlink; };
       modules = [
         clover-search.nixosModules.default
+        sentry-relay.nixosModules.default
         fedlink.nixosModules.default
         maplesyrup.nixosModules.default
         bumblebee.nixosModules.default
