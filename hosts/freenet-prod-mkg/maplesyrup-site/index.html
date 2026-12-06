@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>maplesyrup · Matrix ⇄ Freenet River</title>
-<meta name="description" content="maplesyrup bridges Freenet River rooms and DMs to Matrix. Home of the maplesyrup.space homeserver.">
+<title>maplesyrup · Matrix ⇄ Freenet River &amp; Radica</title>
+<meta name="description" content="maplesyrup bridges Freenet River rooms and Radica groups, channels and DMs to Matrix. Home of the maplesyrup.space homeserver.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c4 6 9 11 9 17a9 9 0 0 1-18 0c0-6 5-11 9-17z' fill='%23c8741a'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -125,6 +125,13 @@
   dl.server dt { color: var(--muted); }
   dl.server dd { margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; word-break: break-all; }
 
+  .nets { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 26px; }
+  .net { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px 6px 6px; color: var(--ink); text-decoration: none; font-weight: 600; }
+  .net:hover { border-color: var(--amber); color: var(--ink); }
+  .net img { width: 32px; height: 32px; border-radius: 8px; }
+  .net small { color: var(--muted); font-weight: 400; }
+  h2 img.logo { width: 28px; height: 28px; vertical-align: -5px; margin-right: 8px; border-radius: 6px; }
+
   footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: .9em; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
 </style>
@@ -140,6 +147,7 @@
     <nav>
       <a href="#start">Get started</a>
       <a href="#commands">Commands</a>
+      <a href="#radica">Radica</a>
       <a href="#server">Server</a>
       <a href="https://github.com/free-network/maplesyrup">Source</a>
     </nav>
@@ -149,18 +157,22 @@
 <main>
   <div class="hero">
     <div class="wrap">
-      <h1>Matrix, poured into <em>Freenet&nbsp;River</em>.</h1>
-      <p class="lede">maplesyrup bridges River rooms and direct messages to Matrix, so you can chat with people on Freenet from the Matrix client you already use.</p>
+      <h1>Matrix, poured into <em>Freenet</em>.</h1>
+      <p class="lede">maplesyrup bridges River rooms and Radica groups, channels and direct messages to Matrix, so you can chat with people on Freenet from the Matrix client you already use.</p>
+      <div class="nets">
+        <a class="net" href="https://github.com/freenet/river"><img src="/logos/river.svg" alt="">River <small>chat rooms on Freenet</small></a>
+        <a class="net" href="https://github.com/scobru/radica"><img src="/logos/radica.svg" alt="">Radica <small>groups, channels and DMs on Freenet</small></a>
+      </div>
       <div class="cta">
         <a class="btn primary" href="https://matrix.to/#/@maplesyrup:maplesyrup.space">Message @maplesyrup:maplesyrup.space</a>
         <a class="btn ghost" href="#start">How it works</a>
       </div>
 
-      <div class="bridge" role="img" aria-label="Matrix users and River members see each other through the bridge">
+      <div class="bridge" role="img" aria-label="Matrix users and Freenet people see each other through the bridge">
         <div class="side">
           <h3>On Matrix</h3>
-          <p>River members show up as regular Matrix users.</p>
-          <div class="id">@river_&lt;key&gt;:maplesyrup.space</div>
+          <p>River and Radica people show up as regular Matrix users.</p>
+          <div class="id">@river_&lt;key&gt;:maplesyrup.space<br>@radica_&lt;key&gt;:maplesyrup.space</div>
         </div>
         <svg class="drip" viewBox="0 0 54 54" aria-hidden="true">
           <path d="M6 27h42" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
@@ -168,8 +180,8 @@
           <path d="M14 21l-8 6 8 6M40 21l8 6-8 6" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div class="side right">
-          <h3>On River</h3>
-          <p>Matrix users show up as members the bridge signs for.</p>
+          <h3>On River and Radica</h3>
+          <p>Matrix users show up as people the bridge signs for, with their Matrix name.</p>
           <div class="id">yourname [matrix]</div>
         </div>
       </div>
@@ -182,9 +194,9 @@
       <p class="sub">Any Matrix account works, on this server or any other. If you have none yet, any Matrix client will do, including <a href="https://web.maplesyrup.space">FluffyChat on web.maplesyrup.space</a>. Everything happens in a chat with the bridge bot.</p>
       <ol class="steps">
         <li><strong>Open a DM with the bot</strong><span>Start a chat with <code>@maplesyrup:maplesyrup.space</code> and send <code>help</code>.</span></li>
-        <li><strong>Link a River room</strong><span>Send <code>link</code> followed by a River invitation. The bot joins the room, creates a Matrix room for it and invites you. It redacts your message afterwards, because invitations are secrets.</span></li>
-        <li><strong>Or start a new one</strong><span><code>create &lt;name&gt;</code> makes a River room that the bridge owns. <code>create --private</code> makes an encrypted private room.</span></li>
-        <li><strong>Bring people in</strong><span>Inside a bridged room, <code>!ms invite</code> creates a River invitation you can hand to someone on Freenet.</span></li>
+        <li><strong>Link a room</strong><span>Send <code>link</code> followed by a River invitation or a Radica group's invite link; the bot tells them apart. It joins, creates a Matrix room for it and invites you, and redacts your message afterwards, because invitations are secrets.</span></li>
+        <li><strong>Or start a new one</strong><span><code>create &lt;name&gt;</code> makes a River room that the bridge owns, <code>create --private</code> an encrypted private one, and <code>create --radica</code> a Radica group.</span></li>
+        <li><strong>Bring people in</strong><span>Inside a bridged room, <code>!ms invite</code> gives you a River invitation or a Radica invite link to hand to someone on Freenet.</span></li>
       </ol>
     </div>
   </section>
@@ -192,13 +204,17 @@
   <section id="features">
     <div class="wrap">
       <h2>What it bridges</h2>
-      <p class="sub">Rooms, DMs, moderation and files. Messages go both ways, as they happen.</p>
+      <p class="sub">Rooms, groups, DMs, moderation and files. Messages go both ways, as they happen.</p>
       <div class="grid">
-        <div class="card"><h3>Rooms</h3><p>Each River room becomes a Matrix room, and the bridge keeps the name, topic and members in sync.</p></div>
+        <div class="card"><h3><img src="/logos/river.svg" alt="" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px">River rooms</h3><p>Each River room becomes a Matrix room, and the bridge keeps the name, topic and members in sync.</p></div>
         <div class="card"><h3>Direct messages</h3><p>River DMs become Matrix direct chats, in both directions. River invitations that arrive by DM are ready to forward to the bot.</p></div>
         <div class="card"><h3>End-to-end encryption</h3><p>Encrypted Matrix rooms and DMs work, and the bridge's devices are cross-signed. Private River rooms are only ever bridged into encrypted Matrix rooms.</p></div>
         <div class="card"><h3>Moderation</h3><p>A River ban kicks the user on Matrix. A Matrix ban or kick bans the user's River account. <code>unlink --ban</code> bans the River accounts of the Matrix users the bridge brought in.</p></div>
         <div class="card"><h3>Files</h3><p>River has no attachments, so Matrix files reach River as signed links that the bridge serves.</p></div>
+        <div class="card"><h3><img src="/logos/radica.svg" alt="" style="width:18px;height:18px;vertical-align:-3px;border-radius:4px;margin-right:6px">Radica groups &amp; channels</h3><p>Groups and broadcast channels with replies, edits, deletes, reactions and mentions, plus the group's name, description, avatar and pinned message. Always end-to-end encrypted on the Matrix side.</p></div>
+        <div class="card"><h3>Radica media</h3><p>Images, files, voice notes (as Matrix voice messages) and video notes go both ways, including Radica's chunked files up to 25&nbsp;MB.</p></div>
+        <div class="card"><h3>Radica DMs</h3><p>Radica direct messages become encrypted Matrix DMs, in both directions, with read receipts and a copy for each of the person's devices.</p></div>
+        <div class="card"><h3>One room, both networks</h3><p>A Matrix room can bridge a River room and a Radica group at once. River and Radica people then talk to each other through it, and you see both.</p></div>
         <div class="card"><h3>Keys at rest</h3><p>The bridge encrypts River signing keys and Matrix encryption stores with a master key.</p></div>
       </div>
     </div>
@@ -207,18 +223,18 @@
   <section id="commands">
     <div class="wrap">
       <h2>Commands</h2>
-      <p class="sub">Send commands as plain messages in your DM with the bot. In a bridged or group room, start them with <code>!ms</code>; there, <code>link</code>, <code>create</code>, <code>invite</code> and <code>unlink</code> need a room admin (power level 100). A River room can only be bridged with an invitation from its owner or one of their deputies, and only once.</p>
+      <p class="sub">Send commands as plain messages in your DM with the bot. In a bridged or group room, start them with <code>!ms</code>; there, <code>link</code>, <code>create</code>, <code>invite</code> and <code>unlink</code> need a room admin (power level 100). A River room can only be bridged with an invitation from its owner or one of their deputies, and only once. A Matrix room can bridge one River room and one Radica group.</p>
       <div class="tablebox">
         <table>
           <thead><tr><th>Command</th><th>What it does</th></tr></thead>
           <tbody>
-            <tr><td><code>link &lt;invitation&gt; [--here]</code></td><td>Join a River room and bridge it into a new Matrix room, or into the current room with <code>--here</code>.</td></tr>
-            <tr><td><code>create [name] [--here] [--private]</code></td><td>Create a new River room owned by the bridge and bridge it. <code>--private</code> encrypts it, and its Matrix room is end-to-end encrypted too.</td></tr>
-            <tr><td><code>invite</code></td><td>In a bridged room, create a River invitation for someone on Freenet.</td></tr>
-            <tr><td><code>unlink [--ban]</code></td><td>Stop bridging the room. <code>--ban</code> also permanently bans the Matrix users' River accounts in the River room. In a group room only its admins can do this.</td></tr>
+            <tr><td><code>link &lt;invitation&gt; [--here]</code></td><td>Bridge a River room (its invitation) or a Radica group (its invite link, or its <code>privroom_…</code> id once it added the bridge) into a new Matrix room, or into the current room with <code>--here</code>.</td></tr>
+            <tr><td><code>create [name] [--here] [--private | --radica]</code></td><td>Create a new River room owned by the bridge and bridge it. <code>--private</code> encrypts it, and its Matrix room is end-to-end encrypted too. <code>--radica</code> creates a Radica group instead.</td></tr>
+            <tr><td><code>invite</code></td><td>In a bridged room, create a River invitation or a Radica invite link for someone on Freenet.</td></tr>
+            <tr><td><code>unlink [--ban] [--river | --radica]</code></td><td>Stop bridging the room; in a room bridged to both, say which. <code>--ban</code> also permanently bans the Matrix users' River accounts in the River room. In a group room only its admins can do this.</td></tr>
             <tr><td><code>list</code></td><td>Show the rooms you have bridged.</td></tr>
             <tr><td><code>status</code></td><td>Show the bridge's connection to Freenet.</td></tr>
-            <tr><td><code>nick &lt;name&gt;</code></td><td>Set your River nickname in this bridged room.</td></tr>
+            <tr><td><code>nick &lt;name&gt;</code></td><td>Set your River nickname in this bridged room, or your Radica name (one for all Radica groups).</td></tr>
             <tr><td><code>help</code></td><td>List every command and its options.</td></tr>
           </tbody>
         </table>
@@ -228,7 +244,7 @@
 
   <section id="river">
     <div class="wrap">
-      <h2>From River</h2>
+      <h2><img class="logo" src="/logos/river.svg" alt="">From River</h2>
       <p class="sub">Owners and deputies of a River room can drive the bridge from inside River. Commands always start with <code>!ms</code>, and the bridge answers in the room.</p>
       <ol class="steps">
         <li><strong>Bridge a room</strong><span>In any room the bridge is in, send the <code>maplesyrup bridge</code> member a DM with an invitation to your room. The bridge joins it, creates a public Matrix room <code>#river_&lt;name&gt;:maplesyrup.space</code> and replies with the link. Private River rooms get an invite-only, end-to-end encrypted Matrix room instead.</span></li>
@@ -248,6 +264,18 @@
     </div>
   </section>
 
+  <section id="radica">
+    <div class="wrap">
+      <h2><img class="logo" src="/logos/radica.svg" alt="">From Radica</h2>
+      <p class="sub">The owner or a moderator of a Radica group decides whether it is bridged. Either way, the group is told it is now bridged to Matrix.</p>
+      <ol class="steps">
+        <li><strong>Add the bridge</strong><span>Send <code>link privroom_…</code> (the group's id, from Info → Group ID) to the bot: it replies with its Radica key. In Radica, open the group, Info → Add Matrix bridge, paste the key, then send <code>link privroom_…</code> again. The group shows a "Bridged to Matrix" badge.</span></li>
+        <li><strong>Or share an invite link</strong><span>Send the group's invite link to the bot instead. The bridge joins with its own member key, without the badge.</span></li>
+        <li><strong>Channels and DMs</strong><span>Broadcast channels are bridged read-only: only the channel's owner and moderators post. A Radica DM to someone's <code>[matrix]</code> identity opens a Matrix DM with them. Secret Chats stay on Radica.</span></li>
+      </ol>
+    </div>
+  </section>
+
   <section id="limits">
     <div class="wrap">
       <h2>Good to know</h2>
@@ -257,6 +285,9 @@
         <li><strong>No backfill.</strong> River keeps only the last 100 messages in a room, and linking a room does not import its history.</li>
         <li><strong>River bans are permanent.</strong> River has no kick, so a Matrix kick becomes a permanent River ban, and unbanning on Matrix does not lift it.</li>
         <li><strong>DM deletes are one-sided.</strong> On River only the recipient can delete a DM, so redacting your own DM on Matrix does not remove it from River.</li>
+        <li><strong>Radica does not mark bridged messages.</strong> People from Matrix post under their own Radica identity named <code>… [matrix]</code>, which Radica does not label as "via Matrix".</li>
+        <li><strong>Radica kicks need a moderator.</strong> A Matrix kick removes someone from the Radica group only when the bridge is the group's creator or a moderator.</li>
+        <li><strong>No typing on Radica.</strong> Radica keeps typing indicators inside the browser, so they cannot cross the bridge.</li>
       </ul>
     </div>
   </section>
@@ -280,7 +311,7 @@
 
 <footer>
   <div class="wrap">
-    <span>maplesyrup, a Matrix ⇄ Freenet River bridge, part of <a href="https://github.com/free-network">free-network</a>.</span>
+    <span>maplesyrup, a Matrix ⇄ Freenet River &amp; Radica bridge, part of <a href="https://github.com/free-network">free-network</a>.</span>
     <span><a href="https://github.com/free-network/maplesyrup">Source on GitHub</a></span>
   </div>
 </footer>

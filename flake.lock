@@ -192,11 +192,11 @@
         "radica": "radica"
       },
       "locked": {
-        "lastModified": 1796538396,
-        "narHash": "sha256-Xgn+fjGLJd9SqyZrO99Y41smN7T22dyU+GJX32+ngIc=",
+        "lastModified": 1796544108,
+        "narHash": "sha256-qTCEjhGvVAl9iDeQPxwZRlv60NxFf8ZQ5HGweqdaCPo=",
         "owner": "free-network",
         "repo": "maplesyrup",
-        "rev": "23a9621372c1b65de1aea7da2fbaffcc9e3805a3",
+        "rev": "21d2c265033e2bad360290a5e837794f7fd827f6",
         "type": "github"
       },
       "original": {
