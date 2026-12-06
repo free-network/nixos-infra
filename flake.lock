@@ -116,6 +116,23 @@
         "type": "github"
       }
     },
+    "freenet-blob": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794159173,
+        "narHash": "sha256-1szprbUziHq4J7zuhU//EMdhNHVwKj7AEAmmkcPzLEo=",
+        "owner": "scobru",
+        "repo": "freenet-blob",
+        "rev": "6164cc59e267358c1766fa0955c58d99e58a23eb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "scobru",
+        "repo": "freenet-blob",
+        "rev": "6164cc59e267358c1766fa0955c58d99e58a23eb",
+        "type": "github"
+      }
+    },
     "freenet-core": {
       "inputs": {
         "flake-utils": [
@@ -168,16 +185,18 @@
     },
     "maplesyrup": {
       "inputs": {
+        "freenet-blob": "freenet-blob",
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "radica": "radica"
       },
       "locked": {
-        "lastModified": 1796519597,
-        "narHash": "sha256-8L0il99aXTkAapI+Q9nBvMjIInfWlKq1rBLZjxH3Qf8=",
+        "lastModified": 1796538396,
+        "narHash": "sha256-Xgn+fjGLJd9SqyZrO99Y41smN7T22dyU+GJX32+ngIc=",
         "owner": "free-network",
         "repo": "maplesyrup",
-        "rev": "f637d4085068f95d670e5d5f65674f6bca8d76ad",
+        "rev": "23a9621372c1b65de1aea7da2fbaffcc9e3805a3",
         "type": "github"
       },
       "original": {
@@ -231,6 +250,23 @@
         "owner": "NixOS",
         "ref": "nixos-unstable",
         "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "radica": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796515713,
+        "narHash": "sha256-lmjH10+aYKJKtVkpqCTbKUFBuvzcq+Qbfsy+VFPE1iM=",
+        "owner": "scobru",
+        "repo": "radica",
+        "rev": "ca8547f94960fc80551b27c12195115f7e40ce11",
+        "type": "github"
+      },
+      "original": {
+        "owner": "scobru",
+        "ref": "ca8547f9",
+        "repo": "radica",
         "type": "github"
       }
     },
