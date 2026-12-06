@@ -29,11 +29,11 @@
         "sentry-relay": "sentry-relay"
       },
       "locked": {
-        "lastModified": 1796561989,
-        "narHash": "sha256-n3HLH3VGOqnX8keAVja8RbRtd0wtiphdfjeCZlyU2vg=",
+        "lastModified": 1796598940,
+        "narHash": "sha256-vbYclXe2mckSSSqQ+Q14OePbvXGDvRmR6nPQFL7IRz4=",
         "owner": "free-network",
         "repo": "clover-search",
-        "rev": "1decc9f1802e8b19af95a4d14b8aaa9856d81654",
+        "rev": "0af4564ec6ca708f83e1a7d693ac6afc32baa964",
         "type": "github"
       },
       "original": {
