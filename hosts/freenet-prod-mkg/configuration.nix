@@ -48,6 +48,11 @@
     render.enable = true;
     # Sentry project free-network/clover-search-server (a DSN is public).
     sentryDsn = "https://77107e3236171afef8fd6e5e423388c8@o4512554033414144.ingest.de.sentry.io/4512554073325648";
+    # Content reports (DESIGN.md §14): queue on 127.0.0.1:6565, Cloudflare Access in front.
+    admin = {
+      enable = true;
+      keyFile = "/var/lib/clover-search-secrets/reports.key";
+    };
   };
   # Error reports from Freenet web apps (sentry-relay): source → Sentry project.
   services.sentry-relay = {
@@ -64,6 +69,10 @@
     wants = [ "freenet-node.service" ];
   };
   systemd.services.clover-search-seed = {
+    after = [ "freenet-node.service" ];
+    wants = [ "freenet-node.service" ];
+  };
+  systemd.services.clover-search-admin = {
     after = [ "freenet-node.service" ];
     wants = [ "freenet-node.service" ];
   };

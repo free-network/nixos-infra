@@ -29,11 +29,11 @@
         "sentry-relay": "sentry-relay"
       },
       "locked": {
-        "lastModified": 1796598940,
-        "narHash": "sha256-vbYclXe2mckSSSqQ+Q14OePbvXGDvRmR6nPQFL7IRz4=",
+        "lastModified": 1796609066,
+        "narHash": "sha256-inGgqkhW663OLcJdE4c+eKHjdrMwZm/FlZusqwPKvaQ=",
         "owner": "free-network",
         "repo": "clover-search",
-        "rev": "0af4564ec6ca708f83e1a7d693ac6afc32baa964",
+        "rev": "d3e17af33c1b94de2dd108e3f2d6bb351dd6e352",
         "type": "github"
       },
       "original": {
@@ -478,11 +478,11 @@
         "rust-overlay": "rust-overlay_6"
       },
       "locked": {
-        "lastModified": 1796561776,
-        "narHash": "sha256-gofVACT7/sLbWYwuVxayYh22FSzL3lmoPtLXaQ+qvt4=",
+        "lastModified": 1796608556,
+        "narHash": "sha256-2LSlmyqGpGqXhGx98o6XEFvk5Zd8JwncgzNhFjNhpjk=",
         "owner": "free-network",
         "repo": "sentry-relay",
-        "rev": "03289466541ee831072385ce0db1636f8e23150e",
+        "rev": "814e33101bcfd5fa2310c37a7ddb6ae9f9d63faf",
         "type": "github"
       },
       "original": {
