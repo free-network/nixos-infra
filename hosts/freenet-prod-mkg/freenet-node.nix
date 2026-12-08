@@ -79,7 +79,10 @@ in
       StandardError = "journal";
       SyslogIdentifier = "freenet";
       LimitNOFILE = 65536;
-      MemoryMax = "2G";
+      # The node sizes its resident contract memory at 1/8 of this limit
+      # (#6636): 8G -> 1 GiB. The container limit (incus limits.memory) must
+      # stay above it.
+      MemoryMax = "8G";
       CPUQuota = "200%";
       OOMPolicy = "continue";
     };
