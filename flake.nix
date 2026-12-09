@@ -17,10 +17,14 @@
       url = "github:free-network/bumblebee";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    libp2p-rtc = {
+      url = "github:free-network/libp2p-rtc";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, clover-search, sentry-relay, fedlink, maplesyrup, bumblebee, ... }: {
-    # incus atlas: Freenet node + clover-search crawler/publisher + fedlink bridge + maplesyrup (Matrix) + bumblebee
+  outputs = { nixpkgs, clover-search, sentry-relay, fedlink, maplesyrup, bumblebee, libp2p-rtc, ... }: {
+    # incus atlas: Freenet node + clover-search crawler/publisher + fedlink bridge + maplesyrup (Matrix) + bumblebee + libp2p-rtc relay
     nixosConfigurations.freenet-prod-mkg = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit fedlink; };
@@ -30,10 +34,12 @@
         fedlink.nixosModules.default
         maplesyrup.nixosModules.default
         bumblebee.nixosModules.default
+        libp2p-rtc.nixosModules.relay
         ./hosts/freenet-prod-mkg/configuration.nix
         ./hosts/freenet-prod-mkg/fedlink.nix
         ./hosts/freenet-prod-mkg/maplesyrup.nix
         ./hosts/freenet-prod-mkg/bumblebee.nix
+        ./hosts/freenet-prod-mkg/libp2p-rtc-relay.nix
       ];
     };
   };

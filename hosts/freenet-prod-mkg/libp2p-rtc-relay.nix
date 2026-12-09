@@ -1,0 +1,10 @@
+# Public libp2p-rtc relay (https://github.com/free-network/libp2p-rtc), e.g. for spore's libp2p
+# mode: carries circuits for peers behind NATs, metered by signed byte receipts (peers repay by
+# relaying for others or with proof-of-work). UDP (QUIC) and TCP on port 4001.
+# Its addresses (stable: identity in /var/lib/libp2p-rtc-relay) are in /var/lib/libp2p-rtc-relay/addrs.
+{
+  services.libp2p-rtc-relay = {
+    enable = true;
+    externalAddress = "65.21.82.174"; # this container's public IPv4 (configuration.nix)
+  };
+}

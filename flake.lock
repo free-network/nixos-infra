@@ -220,6 +220,26 @@
         "type": "github"
       }
     },
+    "libp2p-rtc": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796813550,
+        "narHash": "sha256-euYn5niusPaMXEun3/4YRpc3CpBw76JzI/YlM3TkfJE=",
+        "owner": "free-network",
+        "repo": "libp2p-rtc",
+        "rev": "9ef6c540b427a8e1a5c2986e731a9e6e221ac09b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "free-network",
+        "repo": "libp2p-rtc",
+        "type": "github"
+      }
+    },
     "maplesyrup": {
       "inputs": {
         "freenet-blob": "freenet-blob",
@@ -312,6 +332,7 @@
         "bumblebee": "bumblebee",
         "clover-search": "clover-search",
         "fedlink": "fedlink",
+        "libp2p-rtc": "libp2p-rtc",
         "maplesyrup": "maplesyrup",
         "nixpkgs": "nixpkgs_3",
         "sentry-relay": "sentry-relay_2"
