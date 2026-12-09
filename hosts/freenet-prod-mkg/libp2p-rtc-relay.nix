@@ -8,5 +8,7 @@
     externalAddress = "65.21.82.174"; # this container's public IPv4 (configuration.nix)
     maxCircuitBytes = 10 * 1024 * 1024 * 1024; # 10 GiB per circuit
     maxCircuits = 1024;
+    maxCircuitsPerPeer = 16;
+    maxReservations = 1024;
   };
 }
