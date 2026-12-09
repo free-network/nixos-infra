@@ -227,11 +227,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796820825,
-        "narHash": "sha256-qG/HtURUhNu+ab/3ZeO+YC4QNEawCrvodz2j89gWZH0=",
+        "lastModified": 1796821889,
+        "narHash": "sha256-58Pcg18HsARlk2kfnG5cVWp5WQq9np6nq/ZDGAcVl5Q=",
         "owner": "free-network",
         "repo": "libp2p-rtc",
-        "rev": "fa0018639d3a5088ced94ac93b8ade06ca73970b",
+        "rev": "914a4a4f2b30df80f5b0c206464f2dfc04464201",
         "type": "github"
       },
       "original": {
