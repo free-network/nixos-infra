@@ -21,10 +21,11 @@
       url = "github:free-network/libp2p-rtc";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nodetrust.url = "github:mkg20001/rust-libp2p-nodetrust";
   };
 
-  outputs = { nixpkgs, clover-search, sentry-relay, fedlink, maplesyrup, bumblebee, libp2p-rtc, ... }: {
-    # incus atlas: Freenet node + clover-search crawler/publisher + fedlink bridge + maplesyrup (Matrix) + bumblebee + libp2p-rtc relay
+  outputs = { nixpkgs, clover-search, sentry-relay, fedlink, maplesyrup, bumblebee, libp2p-rtc, nodetrust, ... }: {
+    # incus atlas: Freenet node + clover-search crawler/publisher + fedlink bridge + maplesyrup (Matrix) + bumblebee + libp2p-rtc relay + nodetrust
     nixosConfigurations.freenet-prod-mkg = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit fedlink; };
@@ -35,11 +36,13 @@
         maplesyrup.nixosModules.default
         bumblebee.nixosModules.default
         libp2p-rtc.nixosModules.relay
+        nodetrust.nixosModules.default
         ./hosts/freenet-prod-mkg/configuration.nix
         ./hosts/freenet-prod-mkg/fedlink.nix
         ./hosts/freenet-prod-mkg/maplesyrup.nix
         ./hosts/freenet-prod-mkg/bumblebee.nix
         ./hosts/freenet-prod-mkg/libp2p-rtc-relay.nix
+        ./hosts/freenet-prod-mkg/nodetrust.nix
       ];
     };
   };
