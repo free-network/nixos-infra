@@ -3,7 +3,8 @@
 #
 # Cloudflare keeps libp2p-nodetrust.dev and delegates the subzone to the DNS server here:
 #   nt.libp2p-nodetrust.dev      NS  ns1.nt.libp2p-nodetrust.dev
-#   ns1.nt.libp2p-nodetrust.dev  A   65.21.82.174
+#   ns1.nt.libp2p-nodetrust.dev  A     65.21.82.174
+#   ns1.nt.libp2p-nodetrust.dev  AAAA  2a01:4f9:1a:90eb:6ce1:3976:f5cf:3289
 #
 # Keys are root-only files in /var/lib/nodetrust-secrets (`nodetrust keygen`), loaded as systemd
 # credentials. Only their public parts (peer ids, proof public key) are below.
@@ -14,6 +15,7 @@
 
 let
   ip = "65.21.82.174"; # this container's public IPv4 (configuration.nix)
+  ip6 = "2a01:4f9:1a:90eb:6ce1:3976:f5cf:3289"; # its (stable) public IPv6
   zone = "nt.libp2p-nodetrust.dev";
   secrets = "/var/lib/nodetrust-secrets";
 
@@ -32,23 +34,23 @@ in
       identityFile = "${secrets}/dns.key";
       settings = {
         # public IP only: systemd-resolved holds 127.0.0.53:53 / 127.0.0.54:53
-        listen = [ "${ip}:53" ];
+        listen = [ "${ip}:53" "[${ip6}]:53" ];
         inherit zone;
         ns = [ "ns1.${zone}" ];
         admins = [ issuePeer ];
         records = {
-          "ns1.${zone}" = [ ip ];
-          "issue.${zone}" = [ ip ];
+          "ns1.${zone}" = [ ip ip6 ];
+          "issue.${zone}" = [ ip ip6 ];
           "v4.${zone}" = [ ip ];
+          "v6.${zone}" = [ ip6 ];
         };
       };
     };
 
-    # ponytail: IPv4 only; add a v6 proof server once the container has a stable public IPv6
     proof = {
       enable = true;
       openFirewall = true;
-      listen = [ "/ip4/0.0.0.0/tcp/25892" ];
+      listen = [ "/ip4/0.0.0.0/tcp/25892" "/ip6/::/tcp/25892" ];
       identityFile = "${secrets}/proof-identity.key";
       keyFile = "${secrets}/proof.key";
     };
@@ -56,7 +58,10 @@ in
     issue = {
       enable = true;
       openFirewall = true;
-      listen = [ "/ip4/0.0.0.0/tcp/25893" "/ip4/0.0.0.0/tcp/25894/ws" ];
+      listen = [
+        "/ip4/0.0.0.0/tcp/25893" "/ip4/0.0.0.0/tcp/25894/ws"
+        "/ip6/::/tcp/25893" "/ip6/::/tcp/25894/ws"
+      ];
       identityFile = "${secrets}/issue.key";
       settings = {
         inherit zone;
@@ -65,6 +70,7 @@ in
         proof_keys = [ proofPublicKey ];
         proof_servers = [
           { display = "v4"; addrs = [ "/dns4/v4.${zone}/tcp/25892/p2p/${proofPeer}" ]; }
+          { display = "v6"; addrs = [ "/dns6/v6.${zone}/tcp/25892/p2p/${proofPeer}" ]; }
         ];
       };
     };
