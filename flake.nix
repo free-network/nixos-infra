@@ -25,10 +25,10 @@
   };
 
   outputs = { nixpkgs, clover-search, sentry-relay, fedlink, maplesyrup, bumblebee, libp2p-rtc, nodetrust, ... }: {
-    # incus atlas: Freenet node + clover-search crawler/publisher + fedlink bridge + maplesyrup (Matrix) + bumblebee + libp2p-rtc relay + nodetrust
+    # incus atlas: Freenet node + clover-search crawler/publisher + fedlink bridge + maplesyrup (Matrix) + bumblebee + libp2p-rtc relay and lag collector + nodetrust
     nixosConfigurations.freenet-prod-mkg = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit fedlink; };
+      specialArgs = { inherit fedlink libp2p-rtc; };
       modules = [
         clover-search.nixosModules.default
         sentry-relay.nixosModules.default
@@ -36,12 +36,14 @@
         maplesyrup.nixosModules.default
         bumblebee.nixosModules.default
         libp2p-rtc.nixosModules.relay
+        libp2p-rtc.nixosModules.collector
         nodetrust.nixosModules.default
         ./hosts/freenet-prod-mkg/configuration.nix
         ./hosts/freenet-prod-mkg/fedlink.nix
         ./hosts/freenet-prod-mkg/maplesyrup.nix
         ./hosts/freenet-prod-mkg/bumblebee.nix
         ./hosts/freenet-prod-mkg/libp2p-rtc-relay.nix
+        ./hosts/freenet-prod-mkg/rtc-collector.nix
         ./hosts/freenet-prod-mkg/nodetrust.nix
       ];
     };
