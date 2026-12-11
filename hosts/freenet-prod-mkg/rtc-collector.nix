@@ -1,8 +1,8 @@
 # libp2p-rtc's lag collector (https://github.com/free-network/libp2p-rtc/tree/trunk/collector):
 # nodes send anonymous lag reports to its onion service (address in
 # /var/lib/private/rtc-collector/onion-address); nothing to open in the firewall.
-# The Cloudflare tunnel (ingress in the dashboard) serves the public dashboards from
-#   http://localhost:7702
+# The Cloudflare tunnel (ingress in the dashboard) serves
+#   libp2p-rtc-lag.mkg20001.net -> http://localhost:7702
 { libp2p-rtc, ... }:
 
 {
