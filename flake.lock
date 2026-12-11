@@ -243,11 +243,11 @@
         "rust-overlay": "rust-overlay_6"
       },
       "locked": {
-        "lastModified": 1796946842,
-        "narHash": "sha256-n0Ck6RmU+FBv1FgeYKpPEpYjiDUA+kjNeIwVfXdm5P8=",
+        "lastModified": 1796948860,
+        "narHash": "sha256-p6naXNhSGDbX37/lFeiu3vpQfmwESBfXKDr+1jMxDFk=",
         "owner": "free-network",
         "repo": "libp2p-rtc",
-        "rev": "fca0124730dcbc0887efd1bf105db3f74e0040af",
+        "rev": "12237e020fcf6847c79d1863e03227aad2708d84",
         "type": "github"
       },
       "original": {

@@ -10,8 +10,5 @@
     maxCircuits = 1024;
     maxCircuitsPerPeer = 16;
     maxReservations = 1024;
-    # Certificate for ip4-65-21-82-174.nt.libp2p-nodetrust.dev from our own issuer (nodetrust.nix),
-    # by IP: the relay runs without DNS.
-    nodetrustIssuer = "/ip4/65.21.82.174/tcp/25893/p2p/12D3KooWLXaMncRkTG9GtCMLnUsTRw1A6VVZoWDqK6XGSKMFGgoC";
   };
 }
