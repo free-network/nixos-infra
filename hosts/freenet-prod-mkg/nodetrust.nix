@@ -9,6 +9,9 @@
 # Keys are root-only files in /var/lib/nodetrust-secrets (`nodetrust keygen`), loaded as systemd
 # credentials. Only their public parts (peer ids, proof public key) are below.
 #
+# Start page: the Cloudflare tunnel (ingress in the dashboard) serves
+#   libp2p-nodetrust.dev -> http://localhost:80   (nginx, ./nodetrust-site)
+#
 # Issuer for clients: /dns4/issue.nt.libp2p-nodetrust.dev/tcp/25893/p2p/12D3KooWLXaMncRkTG9GtCMLnUsTRw1A6VVZoWDqK6XGSKMFGgoC
 #   browsers: /dns4/issue.nt.libp2p-nodetrust.dev/tcp/25894/ws/p2p/12D3KooWLXaMncRkTG9GtCMLnUsTRw1A6VVZoWDqK6XGSKMFGgoC
 { ... }:
@@ -80,6 +83,14 @@ in
   networking.firewall = {
     allowedTCPPorts = [ 53 ];
     allowedUDPPorts = [ 53 ];
+  };
+
+  services.nginx.virtualHosts."libp2p-nodetrust.dev" = {
+    listen = [
+      { addr = "127.0.0.1"; port = 80; }
+      { addr = "[::1]"; port = 80; }
+    ];
+    root = ./nodetrust-site;
   };
 
   systemd.services.nodetrust-issue = {
