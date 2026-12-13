@@ -17,6 +17,9 @@
       node = "ws://127.0.0.1:7509/v1/contract/command?encodingProtocol=native";
       # The portal page people get accounts on, published on Freenet.
       portal = "${fedlink.packages.${pkgs.stdenv.hostPlatform.system}.fedlink-portal}";
+      # Apps besides the portal whose personas register with the bridge
+      # (a meta contract each): Radica.
+      client_apps = [ "/v1/contract/web/Ex88TLL48HQPA6CuYQuhc2zKFjcEdUeHbreNBrfVL2Sw/" ];
       # LLM moderation of portal names and profiles (an OpenAI-compatible API).
       # Its key is OPENAI_API_KEY in the root-only env file below.
       moderation = {
