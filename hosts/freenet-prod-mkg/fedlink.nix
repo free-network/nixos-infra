@@ -19,7 +19,9 @@
       portal = "${fedlink.packages.${pkgs.stdenv.hostPlatform.system}.fedlink-portal}";
       # Apps besides the portal whose personas register with the bridge
       # (a meta contract each): Radica.
-      client_apps = [ "/v1/contract/web/Ex88TLL48HQPA6CuYQuhc2zKFjcEdUeHbreNBrfVL2Sw/" ];
+      client_apps = [
+        { name = "Radica"; path = "/v1/contract/web/Ex88TLL48HQPA6CuYQuhc2zKFjcEdUeHbreNBrfVL2Sw/"; }
+      ];
       # LLM moderation of portal names and profiles (an OpenAI-compatible API).
       # Its key is OPENAI_API_KEY in the root-only env file below.
       moderation = {
