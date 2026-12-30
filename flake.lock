@@ -65,11 +65,11 @@
         "rust-overlay": "rust-overlay_5"
       },
       "locked": {
-        "lastModified": 1798208993,
-        "narHash": "sha256-B8scEY55o3ZclNh/C6Qaf4KgEECcTwS0rv+pgrKCkRE=",
+        "lastModified": 1798627571,
+        "narHash": "sha256-4xjT21xME8BWdeCVjcGiuxYVuMgOL6qh6RsqyJVRPoQ=",
         "owner": "free-network",
         "repo": "fedlink",
-        "rev": "b9f25133145947d0abf53f83870721e90ab3798b",
+        "rev": "c47fffcb07d4d82cad29518d20329b889c83c529",
         "type": "github"
       },
       "original": {
